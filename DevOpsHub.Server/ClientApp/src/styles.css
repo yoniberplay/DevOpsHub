@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #f4f6fa; color: #1c2333; }
+.app { display: flex; min-height: 100vh; }
+aside { width: 230px; background: #14213d; color: #fff; padding: 20px 12px; }
+aside h1 { font-size: 22px; margin: 0 8px 20px; }
+nav button { display: block; width: 100%; text-align: left; background: none; color: #fff; margin-bottom: 4px; }
+nav button.activo { background: #2f5bd0; }
+nav button:disabled { color: #a9b3cc; cursor: default; }
+small { display: block; font-size: 11px; }
+main { flex: 1; padding: 24px 32px; overflow-x: auto; }
+button { border: 0; border-radius: 6px; padding: 9px 12px; background: #2f5bd0; color: #fff; font: inherit; cursor: pointer; }
+.aviso { color: #5b6478; margin-top: -10px; }
+.error { color: #a4161a; }
+.tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tarjetas div { background: #fff; border-radius: 10px; padding: 16px; }
+.tarjetas b { display: block; font-size: 30px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e7ef; }
+.estado { padding: 2px 10px; border-radius: 20px; }
+.Exitoso { background: #d8f3dc; color: #14532d; }
+.Fallido { background: #ffe0e0; color: #8b1010; }
+form { display: flex; gap: 10px; align-items: end; margin-bottom: 18px; flex-wrap: wrap; }
+label { display: flex; flex-direction: column; font-size: 13px; }
+input { padding: 8px; font: inherit; border: 1px solid #b8c0d0; border-radius: 6px; }
+.etapas { display: flex; gap: 10px; list-style: none; padding: 0; }
+.etapas li { flex: 1; background: #fff; border-top: 4px solid #2f5bd0; padding: 10px; text-align: center; }

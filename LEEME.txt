@@ -1,0 +1,15 @@
+DevOpsHub - vista preliminar
+
+Requisitos: Visual Studio Community 2026 con la carga "Desarrollo de ASP.NET y web" (.NET 10) e internet la primera vez (NuGet).
+
+1. Descomprime el ZIP y abre DevOpsHub.sln.
+2. Presiona F5. Se abre http://localhost:5080.
+
+La interfaz ya viene compilada en wwwroot.
+Si cambias el React (carpeta ClientApp, requiere Node.js 22):
+    cd DevOpsHub.Server/ClientApp
+    npm install
+    npm run build
+
+La base devopshub.db se crea sola. Si cambias las entidades en esta fase, bórrala.
+Las ejecuciones y los despliegues son simulados.
