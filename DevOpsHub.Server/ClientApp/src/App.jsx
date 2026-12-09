@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import PipelinesView from './pipelines/PipelinesView.jsx'
+import TablaEjecuciones from './pipelines/TablaEjecuciones.jsx'
 
 const vistas = ['Panel', 'Proyectos', 'Pipelines', 'Despliegues']
 const pendientes = ['Usuarios y roles', 'Reportes y registros']
@@ -38,21 +40,6 @@ export default function App() {
   const { proyectos, ejecuciones, despliegues } = datos
   const nombre = id => proyectos.find(p => p.id === id)?.nombre ?? id
   const fecha = f => new Date(f).toLocaleString('es-DO', { dateStyle: 'short', timeStyle: 'short' })
-  const estado = e => <span className={'estado ' + e}>{e}</span>
-
-  const tablaEjecuciones = (lista, conAccion) => (
-    <table>
-      <thead><tr><th>#</th><th>Proyecto</th><th>Estado</th><th>Etapa</th><th>Fecha</th>{conAccion && <th></th>}</tr></thead>
-      <tbody>{lista.map(e => (
-        <tr key={e.id}>
-          <td>{e.id}</td><td>{nombre(e.proyectoId)}</td><td>{estado(e.estado)}</td><td>{e.etapa}</td><td>{fecha(e.fecha)}</td>
-          {conAccion && <td>{e.estado === 'Exitoso' &&
-            <button onClick={() => accion(`/ejecuciones/${e.id}/desplegar`)}>Desplegar</button>}</td>}
-        </tr>))}
-      </tbody>
-    </table>
-  )
-
   return (
     <div className="app">
       <aside>
@@ -75,7 +62,7 @@ export default function App() {
             <div><b>{despliegues.length}</b>Despliegues</div>
           </div>
           <h3>Actividad reciente</h3>
-          {tablaEjecuciones(ejecuciones.slice(0, 5))}
+          <TablaEjecuciones ejecuciones={ejecuciones.slice(0, 5)} nombre={nombre} fecha={fecha} />
         </>}
 
         {vista === 'Proyectos' && <>
@@ -93,10 +80,8 @@ export default function App() {
           </table>
         </>}
 
-        {vista === 'Pipelines' && <>
-          <ol className="etapas"><li>Código</li><li>Compilación</li><li>Pruebas</li><li>Despliegue</li></ol>
-          {tablaEjecuciones(ejecuciones, true)}
-        </>}
+        {vista === 'Pipelines' && <PipelinesView ejecuciones={ejecuciones} nombre={nombre} fecha={fecha}
+          onDesplegar={id => accion(`/ejecuciones/${id}/desplegar`)} />}
 
         {vista === 'Despliegues' && <table>
           <thead><tr><th>#</th><th>Proyecto</th><th>Ejecución</th><th>Entorno</th><th>Fecha</th></tr></thead>
